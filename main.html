@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - 2027</title>
+    <link rel="stylesheet" href="css/design.css">
+</head>
+<body class="dashboard-body">
+
+    <div class="dashboard-layout">
+        <!-- Vänster: Kalenderkortet -->
+        <div class="calendar-card">
+            <img src="images/window.jpg" alt="Window view" class="card-bg-img">
+            <div class="calendar-overlay">
+                <h2>2027</h2>
+                <div class="calendar-grid" id="calendarGrid">
+                    <!-- Rutor skapas automatiskt av JavaScript -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Mitten: To-do -->
+        <div class="middle-column">
+            <div class="todo-card">
+                <h3>to-do</h3>
+                <div class="todo-columns">
+                    <div class="todo-item"><span class="dot"></span><input type="text" placeholder="________"></div>
+                    <div class="todo-item"><span class="dot"></span><input type="text" placeholder="________"></div>
+                    <div class="todo-item"><span class="dot"></span><input type="text" placeholder="________"></div>
+                    <div class="todo-item"><span class="dot"></span><input type="text" placeholder="________"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Höger: Direct links -->
+        <aside class="sidebar">
+            <h3>Direct links</h3>
+            <a href="#" class="nav-pill">calendar</a>
+            <a href="#" class="nav-pill">projects</a>
+            <a href="#" class="nav-pill">vision board</a>
+            <a href="#" class="nav-pill">to-do</a>
+            <div class="nav-pill empty"></div>
+            <div class="nav-pill empty"></div>
+            <div class="nav-pill empty"></div>
+        </aside>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
