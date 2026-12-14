@@ -16,7 +16,7 @@ if (loginToggle) {
         const user = document.getElementById('username').value;
         const pass = document.getElementById('password').value;
 
-        // Ändra till ditt eget användarnamn och lösenord här:
+        //Ändra till ditt eget användarnamn och lösenord här:
         if (user === 'Em' && pass === '2027') {
             window.location.href = 'main.html';
         } else {
