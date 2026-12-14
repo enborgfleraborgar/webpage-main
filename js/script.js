@@ -35,3 +35,18 @@ if (calendarGrid) {
     }
 }
 
+// --- AUTOMATISK SPARNING FÖR VISION BOARD ---
+const saveBoxes = document.querySelectorAll('.save-box');
+
+saveBoxes.forEach(box => {
+    // 1. Ladda in eventuell sparad text när sidan öppnas
+    const savedText = localStorage.getItem(box.id);
+    if (savedText !== null) {
+        box.innerHTML = savedText;
+    }
+
+    // 2. Spara direkt varje gång du skriver eller ändrar något
+    box.addEventListener('input', () => {
+        localStorage.setItem(box.id, box.innerHTML);
+    });
+});

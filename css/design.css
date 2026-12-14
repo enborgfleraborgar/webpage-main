@@ -331,3 +331,227 @@ body {
         transform: scale(1);
     }
 }
+
+
+/* --- VISION BOARD (Y2K / MYSPACE STYLE) --- */
+.vision-body {
+    background: #14050c url('../images/vision-bg.jpg') no-repeat center center fixed;
+    background-size: cover;
+    font-family: Georgia, 'Times New Roman', serif;
+    color: #ffffff;
+    display: flex;
+    justify-content: center;
+    padding: 25px 15px 50px;
+}
+
+.vision-wrapper {
+    width: 100%;
+    max-width: 820px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+/* Översta länkarna */
+.vision-nav {
+    display: flex;
+    gap: 28px;
+    padding: 0 15px 5px;
+    align-items: center;
+}
+
+.vision-nav a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 1.15rem;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
+    transition: color 0.2s, transform 0.2s;
+}
+
+.vision-nav a:hover {
+    color: #ff99cc;
+    transform: translateY(-1px);
+}
+
+.vision-nav .back-link {
+    margin-left: auto;
+    font-size: 0.95rem;
+    background: rgba(20, 5, 12, 0.7);
+    padding: 5px 14px;
+    border-radius: 15px;
+    border: 1px solid rgba(255, 130, 190, 0.35);
+}
+
+/* Mörkrosa halvtransparenta glasrutor */
+.vision-box {
+    background: linear-gradient(145deg, rgba(25, 5, 15, 0.85), rgba(65, 12, 38, 0.72));
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 130, 190, 0.3);
+    border-radius: 16px;
+    padding: 16px 20px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+.vision-box h2 {
+    font-size: 1.15rem;
+    font-weight: normal;
+    margin-bottom: 10px;
+    color: #fff;
+}
+
+/* Profilkortet högst upp */
+.profile-header {
+    display: flex;
+    gap: 22px;
+    align-items: stretch;
+}
+
+.vision-avatar {
+    width: 155px;
+    height: 175px;
+    object-fit: cover;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 150, 200, 0.4);
+    flex-shrink: 0;
+}
+
+.profile-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.profile-info h1 {
+    text-align: right;
+    font-size: 2.3rem;
+    font-weight: normal;
+    line-height: 1;
+    margin-bottom: 10px;
+}
+
+.bio-inner-box {
+    background: rgba(12, 3, 8, 0.78);
+    border-radius: 12px;
+    height: 115px;
+    padding: 12px 15px;
+    outline: none;
+    overflow-y: auto;
+}
+
+/* Kolumnerna under */
+.vision-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.35fr;
+    gap: 14px;
+}
+
+.vision-col {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.box-content {
+    min-height: 55px;
+    outline: none;
+    line-height: 1.5;
+}
+
+.tall-box .box-content {
+    min-height: 235px;
+}
+
+.medium-box .box-content {
+    min-height: 115px;
+}
+
+/* Anpassa för mobilskärmar */
+@media (max-width: 650px) {
+    .profile-header {
+        flex-direction: column;
+        align-items: center;
+    }
+    .profile-info h1 {
+        text-align: center;
+    }
+    .vision-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* --- KLARROSA GLITTER & STJÄRNOR RUNT EMMA --- */
+.name-wrapper {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 10px;
+}
+
+.sparkle-name {
+    position: relative;
+    display: inline-block;
+    font-size: 2.5rem;
+    font-weight: bold;
+    line-height: 1;
+    padding: 0 18px;
+    /* Klarrosa glittrande gradient i själva texten */
+    background: linear-gradient(90deg, #ff3399, #ffffff, #ff66b2, #ff1a8c, #ffffff, #ff3399);
+    background-size: 200% auto;
+    color: transparent;
+    -webkit-background-clip: text;
+    background-clip: text;
+    filter: drop-shadow(0 0 8px rgba(255, 51, 153, 0.85));
+    animation: pinkGlitterShimmer 2.8s linear infinite;
+}
+
+.sparkle-name .star {
+    position: absolute;
+    color: #ff66b2;
+    text-shadow: 0 0 8px #ffffff, 0 0 14px #ff1a8c;
+    pointer-events: none;
+    animation: starTwinkle 1.6s ease-in-out infinite;
+}
+
+.sparkle-name .s1 {
+    top: -6px;
+    left: 0px;
+    font-size: 1.1rem;
+    animation-delay: 0s;
+}
+
+.sparkle-name .s2 {
+    top: -10px;
+    right: 2px;
+    font-size: 1.25rem;
+    animation-delay: 0.5s;
+}
+
+.sparkle-name .s3 {
+    bottom: -4px;
+    right: 18px;
+    font-size: 0.9rem;
+    animation-delay: 1s;
+}
+
+/* Liten diskret markering när man klickar i en ruta för att skriva */
+.save-box:focus {
+    background: rgba(255, 102, 178, 0.08);
+    border-radius: 8px;
+}
+
+@keyframes pinkGlitterShimmer {
+    0% { background-position: 0% center; }
+    100% { background-position: 200% center; }
+}
+
+@keyframes starTwinkle {
+    0%, 100% {
+        opacity: 0.25;
+        transform: scale(0.7) rotate(0deg);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.25) rotate(25deg);
+    }
+}
