@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emma - Vision Board</title>
+    <link rel="stylesheet" href="css/design.css">
+</head>
+<body class="vision-body">
+
+    <div class="vision-wrapper">
+        <!-- Topp-meny -->
+        <nav class="vision-nav">
+            <a href="#contact">Contact</a>
+            <a href="#projects">My projects</a>
+            <a href="#links">Links</a>
+            <a href="#about">About me</a>
+            <a href="main.html" class="back-link">← Dashboard</a>
+        </nav>
+
+        <!-- Översta profilkortet -->
+        <header class="vision-box profile-header" id="about">
+            <img src="images/avatar.jpg" alt="Emma" class="vision-avatar">
+            <div class="profile-info">
+                <h1>Emma</h1>
+                <div class="bio-inner-box" contenteditable="true" data-placeholder="Write something about yourself here..."></div>
+            </div>
+        </header>
+
+        <!-- Tvåkolumns-grid för alla rutor -->
+        <div class="vision-grid">
+            <!-- Vänster kolumn -->
+            <div class="vision-col">
+                <section class="vision-box" id="contact">
+                    <h2>Contact</h2>
+                    <div class="box-content" contenteditable="true"></div>
+                </section>
+
+                <section class="vision-box tall-box" id="projects">
+                    <h2>My projects</h2>
+                    <div class="box-content" contenteditable="true"></div>
+                </section>
+            </div>
+
+            <!-- Höger kolumn -->
+            <div class="vision-col">
+                <section class="vision-box">
+                    <h2>Latest entries</h2>
+                    <div class="box-content" contenteditable="true"></div>
+                </section>
+
+                <section class="vision-box">
+                    <h2>Interests</h2>
+                    <div class="box-content" contenteditable="true"></div>
+                </section>
+
+                <section class="vision-box medium-box" id="links">
+                    <h2>Links</h2>
+                    <div class="box-content" contenteditable="true"></div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
