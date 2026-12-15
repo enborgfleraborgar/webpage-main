@@ -7,7 +7,7 @@
 body {
     font-family: Georgia, 'Times New Roman', serif;
     color: #f0ebe6;
-    background: url('../images/bg.jpg') no-repeat center center fixed;
+    background: url('../images/bg1.jpg') no-repeat center center fixed;
     background-size: cover;
     min-height: 100vh;
 }
