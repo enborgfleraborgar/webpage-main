@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Projects</title>
+    <link rel="stylesheet" href="css/design.css">
+</head>
+<body class="subpage-body">
+
+    <div class="subpage-wrapper">
+        <!-- Topp-rad: Rubrik + "..."-kapsel + två tomma kapslar (som i skissen) -->
+        <header class="subpage-header">
+            <h1 class="subpage-title">My Projects</h1>
+
+            <div class="quick-links-wrapper compact">
+                <button type="button" class="pill-trigger" id="pillTrigger">...</button>
+                <div class="quick-links-popup" id="quickLinksPopup">
+                    <div class="popup-header" id="popupClose">Quick links</div>
+                    <div class="popup-grid">
+                        <a href="main.html">Dashboard</a>
+                        <a href="projects.html">All Projects</a>
+                        <a href="vision.html">Vision board</a>
+                        <a href="notes.html">Notes</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="header-actions">
+                <button type="button" class="action-pill empty-pill" id="saveProjectBtn" title="Save project"></button>
+                <button type="button" class="action-pill empty-pill" id="newProjectBtn" title="New project"></button>
+            </div>
+        </header>
+
+        <!-- Huvuddel: Vänster sidopanel + Stor projektyta -->
+        <main class="subpage-grid">
+            <aside class="glass-panel sidebar-panel">
+                <h2>Projects</h2>
+                <div class="file-list" id="projectsFileList">
+                    <!-- Sparade projekt visas här -->
+                </div>
+            </aside>
+
+            <section class="glass-panel editor-panel">
+                <input type="text" class="editor-title" id="projectTitle" placeholder="">
+                <textarea class="editor-textarea" id="projectBody" placeholder=""></textarea>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
