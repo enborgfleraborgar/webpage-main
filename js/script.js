@@ -81,7 +81,7 @@ if (pillTrigger && quickLinksPopup) {
     });
 }
 
-// --- NOTES & PROJECTS FILHANTERING ---
+// --- NOTES & PROJECTS FILE MANAGEMENT (WITH DELETE) ---
 function setupWorkspace(storageKey, titleId, bodyId, listId, saveBtnId, saveAsBtnId) {
     const titleInput = document.getElementById(titleId);
     const bodyInput = document.getElementById(bodyId);
@@ -97,9 +97,12 @@ function setupWorkspace(storageKey, titleId, bodyId, listId, saveBtnId, saveAsBt
     function renderList() {
         fileList.innerHTML = '';
         Object.keys(files).forEach(name => {
+            const row = document.createElement('div');
+            row.className = 'file-row' + (name === currentFile ? ' active' : '');
+
             const btn = document.createElement('button');
             btn.type = 'button';
-            btn.className = 'file-item' + (name === currentFile ? ' active' : '');
+            btn.className = 'file-item';
             btn.textContent = name;
             btn.addEventListener('click', () => {
                 currentFile = name;
@@ -107,7 +110,29 @@ function setupWorkspace(storageKey, titleId, bodyId, listId, saveBtnId, saveAsBt
                 bodyInput.value = files[name];
                 renderList();
             });
-            fileList.appendChild(btn);
+
+            const delBtn = document.createElement('button');
+            delBtn.type = 'button';
+            delBtn.className = 'delete-file-btn';
+            delBtn.textContent = '×';
+            delBtn.title = 'Delete ' + name;
+            delBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                if (confirm(`Delete "${name}"?`)) {
+                    delete files[name];
+                    localStorage.setItem(storageKey, JSON.stringify(files));
+                    if (currentFile === name) {
+                        currentFile = null;
+                        titleInput.value = '';
+                        bodyInput.value = '';
+                    }
+                    renderList();
+                }
+            });
+
+            row.appendChild(btn);
+            row.appendChild(delBtn);
+            fileList.appendChild(row);
         });
     }
 
