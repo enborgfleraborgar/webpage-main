@@ -80,3 +80,63 @@ if (pillTrigger && quickLinksPopup) {
         }
     });
 }
+
+// --- NOTES & PROJECTS FILHANTERING ---
+function setupWorkspace(storageKey, titleId, bodyId, listId, saveBtnId, saveAsBtnId) {
+    const titleInput = document.getElementById(titleId);
+    const bodyInput = document.getElementById(bodyId);
+    const fileList = document.getElementById(listId);
+    const saveBtn = document.getElementById(saveBtnId);
+    const saveAsBtn = document.getElementById(saveAsBtnId);
+
+    if (!titleInput || !bodyInput || !fileList) return;
+
+    let files = JSON.parse(localStorage.getItem(storageKey)) || {};
+    let currentFile = null;
+
+    function renderList() {
+        fileList.innerHTML = '';
+        Object.keys(files).forEach(name => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'file-item' + (name === currentFile ? ' active' : '');
+            btn.textContent = name;
+            btn.addEventListener('click', () => {
+                currentFile = name;
+                titleInput.value = name;
+                bodyInput.value = files[name];
+                renderList();
+            });
+            fileList.appendChild(btn);
+        });
+    }
+
+    if (saveBtn) {
+        saveBtn.addEventListener('click', () => {
+            const name = titleInput.value.trim() || 'Untitled';
+            files[name] = bodyInput.value;
+            currentFile = name;
+            localStorage.setItem(storageKey, JSON.stringify(files));
+            renderList();
+        });
+    }
+
+    if (saveAsBtn) {
+        saveAsBtn.addEventListener('click', () => {
+            const newName = prompt('Save file as:', titleInput.value || 'New file');
+            if (newName && newName.trim() !== '') {
+                const cleanName = newName.trim();
+                titleInput.value = cleanName;
+                files[cleanName] = bodyInput.value;
+                currentFile = cleanName;
+                localStorage.setItem(storageKey, JSON.stringify(files));
+                renderList();
+            }
+        });
+    }
+
+    renderList();
+}
+
+setupWorkspace('em_notes_files', 'noteTitle', 'noteBody', 'notesFileList', 'saveNoteBtn', 'saveAsNoteBtn');
+setupWorkspace('em_projects_files', 'projectTitle', 'projectBody', 'projectsFileList', 'saveProjectBtn', 'newProjectBtn');
