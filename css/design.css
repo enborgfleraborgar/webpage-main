@@ -646,27 +646,56 @@ body {
     gap: 8px;
 }
 
-.file-item {
+.file-row {
+    display: flex;
+    align-items: center;
     background: rgba(255, 255, 255, 0.08);
     border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 14px;
+    overflow: hidden;
+    transition: background 0.2s;
+}
+
+.file-row:hover,
+.file-row.active {
+    background: rgba(255, 255, 255, 0.22);
+}
+
+.file-item {
+    flex: 1;
+    background: none;
+    border: none;
     padding: 8px 12px;
     color: #e6dfd8;
     font-family: inherit;
     font-size: 0.95rem;
     text-align: left;
     cursor: pointer;
-    transition: background 0.2s;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
 }
 
-.file-item:hover,
-.file-item.active {
-    background: rgba(255, 255, 255, 0.22);
+.file-row.active .file-item,
+.file-row:hover .file-item {
     color: #fff;
 }
+
+.delete-file-btn {
+    background: none;
+    border: none;
+    color: rgba(230, 223, 216, 0.5);
+    font-size: 1.1rem;
+    padding: 6px 10px;
+    cursor: pointer;
+    transition: color 0.2s, transform 0.2s;
+}
+
+.delete-file-btn:hover {
+    color: #ff8a8a;
+    transform: scale(1.15);
+}
+
 
 /* Stor arbetsyta till höger */
 .editor-panel {
