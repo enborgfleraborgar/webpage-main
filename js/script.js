@@ -1,28 +1,42 @@
-// --- LOGIN LOGIK ---
+async function sha256(text) {
+    const encoder = new TextEncoder();
+    const data = encoder.encode(text);
+    const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+    const hashArray = Array.from(new Uint8Array(hashBuffer));
+    return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
 const loginToggle = document.getElementById('loginToggle');
 const loginForm = document.getElementById('loginForm');
 const footerText = document.getElementById('footerText');
 
-if (loginToggle) {
-    // Öppna formuläret när man klickar på "Log in here!"
+if (loginToggle && loginForm) {
     loginToggle.addEventListener('click', () => {
         loginForm.classList.toggle('hidden');
-        footerText.style.visibility = loginForm.classList.contains('hidden') ? 'visible' : 'hidden';
+        if (footerText) {
+            footerText.style.visibility = loginForm.classList.contains('hidden') ? 'visible' : 'hidden';
+        }
     });
 
-    // Kontrollera inloggning
-    loginForm.addEventListener('submit', (e) => {
+    loginForm.addEventListener('submit', async (e) => {
         e.preventDefault();
-        const user = document.getElementById('username').value;
-        const pass = document.getElementById('password').value;
+        const userInput = document.getElementById('username').value.trim();
+        const passInput = document.getElementById('password').value;
 
-        if (user === 'Em' && pass === '2027') {
+        const userHash = await sha256(userInput);
+        const passHash = await sha256(passInput);
+
+        const validUserHash = 'ab56faecef2669c4c9751f01369fad75d2c03c53172d7df071273b1a74b8e823';
+        const validPassHash = '5313e5bf17148de844ff74be3663d47c6e361ca469b30a36337701233c89a15e';
+
+        if (userHash === validUserHash && passHash === validPassHash) {
             window.location.href = 'main.html';
         } else {
             document.getElementById('errorMsg').textContent = 'Wrong username or password';
         }
     });
 }
+
 
 // --- KALENDER-RUTNÄT ---
 const calendarGrid = document.getElementById('calendarGrid');
