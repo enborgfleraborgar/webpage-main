@@ -16,7 +16,6 @@ if (loginToggle) {
         const user = document.getElementById('username').value;
         const pass = document.getElementById('password').value;
 
-        //Ändra till ditt eget användarnamn och lösenord här:
         if (user === 'Em' && pass === '2027') {
             window.location.href = 'main.html';
         } else {
@@ -50,3 +49,34 @@ saveBoxes.forEach(box => {
         localStorage.setItem(box.id, box.innerHTML);
     });
 });
+
+
+// --- QUICK LINKS SWOOSH POP-UP ---
+const pillTrigger = document.getElementById('pillTrigger');
+const quickLinksPopup = document.getElementById('quickLinksPopup');
+const popupClose = document.getElementById('popupClose');
+
+if (pillTrigger && quickLinksPopup) {
+    // Öppna med swoosh-effekt vid klick på "..."
+    pillTrigger.addEventListener('click', (e) => {
+        e.stopPropagation();
+        quickLinksPopup.classList.add('open');
+        pillTrigger.classList.add('is-hidden');
+    });
+
+    // Stäng vid klick på rubriken "Quick links"
+    if (popupClose) {
+        popupClose.addEventListener('click', () => {
+            quickLinksPopup.classList.remove('open');
+            pillTrigger.classList.remove('is-hidden');
+        });
+    }
+
+    // Stäng om man klickar utanför rutan
+    document.addEventListener('click', (e) => {
+        if (!quickLinksPopup.contains(e.target) && e.target !== pillTrigger) {
+            quickLinksPopup.classList.remove('open');
+            pillTrigger.classList.remove('is-hidden');
+        }
+    });
+}
