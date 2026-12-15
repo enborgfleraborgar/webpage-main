@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notes</title>
+    <link rel="stylesheet" href="css/design.css">
+</head>
+<body class="subpage-body">
+
+    <div class="subpage-wrapper">
+        <!-- Topp-rad: Rubrik + "..."-kapsel + Save/Save as -->
+        <header class="subpage-header">
+            <h1 class="subpage-title">Notes</h1>
+
+            <div class="quick-links-wrapper compact">
+                <button type="button" class="pill-trigger" id="pillTrigger">...</button>
+                <div class="quick-links-popup" id="quickLinksPopup">
+                    <div class="popup-header" id="popupClose">Quick links</div>
+                    <div class="popup-grid">
+                        <a href="main.html">Dashboard</a>
+                        <a href="projects.html">All Projects</a>
+                        <a href="vision.html">Vision board</a>
+                        <a href="notes.html">Notes</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="header-actions">
+                <button type="button" class="action-pill" id="saveNoteBtn">Save</button>
+                <button type="button" class="action-pill" id="saveAsNoteBtn">Save as</button>
+            </div>
+        </header>
+
+        <!-- Huvuddel: Vänster sidopanel + Stor anteckningsruta -->
+        <main class="subpage-grid">
+            <aside class="glass-panel sidebar-panel">
+                <h2>Files</h2>
+                <div class="file-list" id="notesFileList">
+                    <!-- Sparade filer visas här -->
+                </div>
+            </aside>
+
+            <section class="glass-panel editor-panel">
+                <input type="text" class="editor-title" id="noteTitle" value="New file" placeholder="Title...">
+                <textarea class="editor-textarea" id="noteBody" placeholder="Text here..."></textarea>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
