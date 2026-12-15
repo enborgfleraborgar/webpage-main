@@ -3,48 +3,43 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard - 2027</title>
+    <title>Dashboard</title>
     <link rel="stylesheet" href="css/design.css">
 </head>
 <body class="dashboard-body">
 
-    <div class="dashboard-layout">
-        <!-- Vänster: Kalenderkortet -->
-        <div class="calendar-card">
-            <img src="images/window.jpg" alt="Window view" class="card-bg-img">
-            <div class="calendar-overlay">
-                <h2>2027</h2>
-                <div class="calendar-grid" id="calendarGrid">
-                    <!-- Rutor skapas automatiskt av JavaScript -->
-                </div>
+    <!-- Översta kapseln (...) + expanderande Quick links -->
+    <div class="quick-links-wrapper">
+        <button type="button" class="pill-trigger" id="pillTrigger" aria-label="Open Quick links">...</button>
+
+        <div class="quick-links-popup" id="quickLinksPopup">
+            <div class="popup-header" id="popupClose">Quick links</div>
+            <div class="popup-grid">
+                <a href="#projects">All Projects</a>
+                <a href="#calendar">Calendar</a>
+                <a href="vision.html">Vision board</a>
+                <a href="#notes">Notes</a>
             </div>
         </div>
-
-        <!-- Mitten: To-do -->
-        <div class="middle-column">
-            <div class="todo-card">
-                <h3>to-do</h3>
-                <div class="todo-columns">
-                    <div class="todo-item"><span class="dot"></span><input type="text" placeholder="________"></div>
-                    <div class="todo-item"><span class="dot"></span><input type="text" placeholder="________"></div>
-                    <div class="todo-item"><span class="dot"></span><input type="text" placeholder="________"></div>
-                    <div class="todo-item"><span class="dot"></span><input type="text" placeholder="________"></div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Höger: Direct links -->
-        <aside class="sidebar">
-            <h3>Direct links</h3>
-            <a href="#" class="nav-pill">calendar</a>
-            <a href="#" class="nav-pill">projects</a>
-            <a href="vision.html" class="nav-pill">vision board</a>
-            <a href="#" class="nav-pill">to-do</a>
-            <div class="nav-pill empty"></div>
-            <div class="nav-pill empty"></div>
-            <div class="nav-pill empty"></div>
-        </aside>
     </div>
+
+    <!-- De tre huvudkorten -->
+    <main class="cards-container">
+        <section class="dash-card">
+            <h2>Projects</h2>
+            <div class="card-area save-box" id="dash-projects" contenteditable="true"></div>
+        </section>
+
+        <section class="dash-card">
+            <h2>Latest</h2>
+            <div class="card-area save-box" id="dash-latest" contenteditable="true"></div>
+        </section>
+
+        <section class="dash-card">
+            <h2>Quick Notes</h2>
+            <div class="card-area save-box" id="dash-notes" contenteditable="true"></div>
+        </section>
+    </main>
 
     <script src="js/script.js"></script>
 </body>
