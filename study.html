@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study & Flashcards</title>
+    <link rel="stylesheet" href="css/design.css">
+</head>
+<body class="subpage-body">
+
+    <div class="subpage-wrapper">
+        <!-- Topp-rad: Rubrik + "..."-kapsel + Ny kortlek / Återställ -->
+        <header class="subpage-header">
+            <h1 class="subpage-title">Study</h1>
+
+            <div class="quick-links-wrapper compact">
+                <button type="button" class="pill-trigger" id="pillTrigger">...</button>
+                <div class="quick-links-popup" id="quickLinksPopup">
+                    <div class="popup-header" id="popupClose">Quick links</div>
+                    <div class="popup-grid">
+                        <a href="main.html">Dashboard</a>
+                        <a href="projects.html">All Projects</a>
+                        <a href="vision.html">Vision board</a>
+                        <a href="notes.html">Notes</a>
+                        <a href="study.html">Study</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="header-actions">
+                <button type="button" class="action-pill" id="newDeckBtn">+ New deck</button>
+                <button type="button" class="action-pill" id="resetDecksBtn" title="Restore default DAT670 decks">Reset</button>
+            </div>
+        </header>
+
+        <!-- Huvuddel: Vänster sidopanel (Flikar/kortlekar) + Huvudyta -->
+        <main class="subpage-grid">
+            <aside class="glass-panel sidebar-panel">
+                <h2>Decks</h2>
+                <div class="file-list" id="deckList"></div>
+            </aside>
+
+            <section class="glass-panel study-panel">
+                <div class="study-top-bar">
+                    <div class="deck-title-group">
+                        <input type="text" class="editor-title study-deck-title" id="activeDeckTitle" value="Deck Title">
+                        <span class="deck-counter-badge" id="deckCountBadge">0 cards</span>
+                    </div>
+
+                    <div class="mode-tabs" role="tablist">
+                        <button type="button" class="mode-tab active" data-mode="flashcards">Flashcards</button>
+                        <button type="button" class="mode-tab" data-mode="write">Write</button>
+                        <button type="button" class="mode-tab" data-mode="quiz">Multiple Choice</button>
+                        <button type="button" class="mode-tab" data-mode="memory">Memory</button>
+                        <button type="button" class="mode-tab" data-mode="manage">Edit Cards</button>
+                    </div>
+                </div>
+
+                <!-- Arbetsyta + Vertikal progressbar till höger -->
+                <div class="study-workspace">
+                    <div class="study-stage">
+
+                        <!-- LÄGE 1: FLASHCARDS -->
+                        <div class="study-view active" id="view-flashcards">
+                            <div class="flashcard-scene" id="flashcardScene" tabindex="0" title="Click or press Space to flip">
+                                <div class="flashcard-inner" id="flashcardInner">
+                                    <div class="flashcard-face flashcard-front">
+                                        <span class="card-side-label">TERM</span>
+                                        <div class="card-text" id="cardFrontText"></div>
+                                        <span class="card-hint">Click card to flip</span>
+                                    </div>
+                                    <div class="flashcard-face flashcard-back">
+                                        <span class="card-side-label">EXPLANATION</span>
+                                        <div class="card-text" id="cardBackText"></div>
+                                        <span class="card-hint">Click card to flip back</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="flashcard-controls">
+                                <button type="button" class="study-btn" id="prevCardBtn">← Prev</button>
+                                <button type="button" class="study-btn" id="shuffleCardsBtn">Shuffle</button>
+                                <button type="button" class="study-btn status-learning" id="markLearningBtn">Still learning</button>
+                                <button type="button" class="study-btn status-known" id="markKnownBtn">Got it ✓</button>
+                                <button type="button" class="study-btn" id="nextCardBtn">Next →</button>
+                            </div>
+                        </div>
+
+                        <!-- LÄGE 2: SKRIV SVARET -->
+                        <div class="study-view" id="view-write">
+                            <div class="prompt-box">
+                                <span class="card-side-label">TYPE YOUR ANSWER</span>
+                                <div class="prompt-question" id="writePromptText"></div>
+                                <button type="button" class="tiny-link-btn" id="writeSwapDirectionBtn">Switch: Show Term → Write Explanation</button>
+                            </div>
+
+                            <form class="write-form" id="writeForm">
+                                <textarea class="study-input" id="writeAnswerInput" rows="3" placeholder="Write your answer here..."></textarea>
+                                <div class="write-actions">
+                                    <button type="submit" class="action-pill">Check Answer</button>
+                                    <button type="button" class="study-btn" id="writeSkipBtn">Next Question →</button>
+                                </div>
+                            </form>
+
+                            <div class="feedback-box hidden" id="writeFeedback">
+                                <div class="feedback-status" id="writeFeedbackStatus"></div>
+                                <div class="feedback-correct">
+                                    <strong>Expected:</strong> <span id="writeExpectedText"></span>
+                                </div>
+                                <button type="button" class="tiny-link-btn" id="writeOverrideBtn">I was right (mark as known)</button>
+                            </div>
+                        </div>
+
+                        <!-- LÄGE 3: FLERVALSFRÅGOR -->
+                        <div class="study-view" id="view-quiz">
+                            <div class="prompt-box">
+                                <span class="card-side-label">CHOOSE THE CORRECT MATCH</span>
+                                <div class="prompt-question" id="quizPromptText"></div>
+                            </div>
+                            <div class="quiz-options-grid" id="quizOptionsGrid"></div>
+                            <div class="quiz-footer">
+                                <span id="quizFeedbackMsg"></span>
+                                <button type="button" class="action-pill hidden" id="quizNextBtn">Next →</button>
+                            </div>
+                        </div>
+
+                        <!-- LÄGE 4: MEMORY -->
+                        <div class="study-view" id="view-memory">
+                            <div class="memory-header">
+                                <span>Pairs matched: <strong id="memoryPairsCount">0/6</strong></span>
+                                <span>Moves: <strong id="memoryMovesCount">0</strong></span>
+                                <span>Time: <strong id="memoryTimer">0s</strong></span>
+                                <button type="button" class="study-btn" id="memoryRestartBtn">New Round</button>
+                            </div>
+                            <div class="memory-grid" id="memoryGrid"></div>
+                        </div>
+
+                        <!-- LÄGE 5: LÄGG TILL / TA BORT KORT -->
+                        <div class="study-view" id="view-manage">
+                            <form class="add-card-form" id="addCardForm">
+                                <input type="text" class="study-input" id="newCardFront" placeholder="Term / Concept..." required>
+                                <textarea class="study-input" id="newCardBack" rows="2" placeholder="Explanation / Answer..." required></textarea>
+                                <button type="submit" class="action-pill">+ Add Card</button>
+                            </form>
+                            <div class="manage-cards-list" id="manageCardsList"></div>
+                        </div>
+
+                    </div>
+
+                    <!-- VERTIKAL PROGRESSBAR TILL HÖGER -->
+                    <aside class="right-progress-panel" title="Mastery progress in current deck">
+                        <span class="progress-pct" id="progressPctText">0%</span>
+                        <div class="vertical-progress-track">
+                            <div class="vertical-progress-fill" id="verticalProgressFill" style="height: 0%;"></div>
+                        </div>
+                        <span class="progress-fraction" id="progressFractionText">0/0</span>
+                    </aside>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/script.js"></script>
+    <script src="js/study.js"></script>
+</body>
+</html>

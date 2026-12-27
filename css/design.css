@@ -747,3 +747,475 @@ body {
         grid-template-columns: 1fr;
     }
 }
+
+/* =========================================
+   7. STUDY / FLASHCARDS PAGE
+   ========================================= */
+.study-panel {
+    padding: 24px 28px;
+    gap: 18px;
+}
+
+.study-top-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    padding-bottom: 14px;
+}
+
+.deck-title-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+    min-width: 200px;
+}
+
+.study-deck-title {
+    margin-bottom: 0;
+    font-size: 1.55rem;
+}
+
+.deck-counter-badge {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    padding: 4px 12px;
+    border-radius: 14px;
+    font-size: 0.85rem;
+    white-space: nowrap;
+    color: #d6cec8;
+}
+
+.mode-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.mode-tab {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 16px;
+    padding: 7px 14px;
+    color: #e6dfd8;
+    font-family: inherit;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+}
+
+.mode-tab:hover {
+    background: rgba(255, 255, 255, 0.18);
+}
+
+.mode-tab.active {
+    background: linear-gradient(180deg, rgba(255, 210, 170, 0.32), rgba(255, 175, 120, 0.18));
+    border-color: rgba(255, 220, 185, 0.5);
+    color: #ffffff;
+}
+
+.study-workspace {
+    display: flex;
+    gap: 22px;
+    flex: 1;
+    align-items: stretch;
+}
+
+.study-stage {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.study-view {
+    display: none;
+    flex-direction: column;
+    flex: 1;
+    gap: 16px;
+}
+
+.study-view.active {
+    display: flex;
+}
+
+/* Vertikal Progressbar till höger */
+.right-progress-panel {
+    width: 48px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 6px 0;
+    flex-shrink: 0;
+}
+
+.vertical-progress-track {
+    width: 12px;
+    flex: 1;
+    min-height: 220px;
+    background: rgba(15, 12, 10, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    overflow: hidden;
+    box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.5);
+}
+
+.vertical-progress-fill {
+    width: 100%;
+    background: linear-gradient(180deg, #ffd2a6, #d98a5f);
+    border-radius: 8px;
+    transition: height 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    box-shadow: 0 0 12px rgba(255, 190, 140, 0.5);
+}
+
+.progress-pct,
+.progress-fraction {
+    font-size: 0.85rem;
+    color: #e6dfd8;
+}
+
+/* 3D Vändbart Flashcard */
+.flashcard-scene {
+    flex: 1;
+    min-height: 310px;
+    perspective: 1200px;
+    cursor: pointer;
+    outline: none;
+}
+
+.flashcard-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: 310px;
+    transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+    transform-style: preserve-3d;
+}
+
+.flashcard-scene.is-flipped .flashcard-inner {
+    transform: rotateY(180deg);
+}
+
+.flashcard-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    background: linear-gradient(155deg, rgba(48, 36, 28, 0.72), rgba(22, 17, 14, 0.85));
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 24px;
+    padding: 28px 34px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    text-align: center;
+    box-shadow: 0 14px 35px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.2);
+}
+
+.flashcard-back {
+    transform: rotateY(180deg);
+    background: linear-gradient(155deg, rgba(35, 32, 28, 0.82), rgba(18, 15, 12, 0.92));
+}
+
+.card-side-label {
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    color: #bfa996;
+    text-transform: uppercase;
+}
+
+.card-text {
+    font-size: 1.35rem;
+    line-height: 1.55;
+    color: #f4efe9;
+    max-height: 210px;
+    overflow-y: auto;
+    white-space: pre-line;
+    padding: 0 8px;
+}
+
+.flashcard-back .card-text {
+    font-size: 1.15rem;
+    text-align: left;
+}
+
+.card-hint {
+    font-size: 0.82rem;
+    color: rgba(240, 235, 230, 0.45);
+}
+
+.flashcard-controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+.study-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 18px;
+    padding: 8px 16px;
+    color: #f0ebe6;
+    font-family: inherit;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+}
+
+.study-btn:hover {
+    background: rgba(255, 255, 255, 0.22);
+    transform: translateY(-1px);
+}
+
+.study-btn.status-known {
+    border-color: rgba(150, 235, 175, 0.45);
+    color: #c8f7d6;
+}
+
+.study-btn.status-learning {
+    border-color: rgba(255, 185, 130, 0.45);
+    color: #ffd8b8;
+}
+
+.prompt-box {
+    background: rgba(18, 14, 11, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 20px;
+    padding: 20px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.prompt-question {
+    font-size: 1.15rem;
+    line-height: 1.5;
+    color: #f4efe9;
+    white-space: pre-line;
+}
+
+.tiny-link-btn {
+    align-self: flex-start;
+    background: none;
+    border: none;
+    color: #d6b69c;
+    font-family: inherit;
+    font-size: 0.85rem;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.study-input {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 16px;
+    padding: 12px 16px;
+    color: #f4efe9;
+    font-family: inherit;
+    font-size: 1rem;
+    outline: none;
+    resize: vertical;
+}
+
+.study-input:focus {
+    border-color: rgba(255, 215, 180, 0.55);
+}
+
+.write-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.write-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.feedback-box {
+    background: rgba(25, 20, 16, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 16px;
+    padding: 14px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.feedback-box.hidden,
+.hidden {
+    display: none !important;
+}
+
+.feedback-status.correct { color: #a7f3c0; font-weight: bold; }
+.feedback-status.wrong { color: #ffb3a7; font-weight: bold; }
+
+.quiz-options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.quiz-option-btn {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 16px;
+    padding: 14px 16px;
+    color: #f0ebe6;
+    font-family: inherit;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.quiz-option-btn:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.18);
+}
+
+.quiz-option-btn.correct {
+    background: rgba(70, 175, 110, 0.35);
+    border-color: #96ebaf;
+}
+
+.quiz-option-btn.wrong {
+    background: rgba(200, 80, 70, 0.35);
+    border-color: #ff9e8a;
+}
+
+.quiz-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 44px;
+}
+
+/* Memory-spel */
+.memory-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    background: rgba(18, 14, 11, 0.55);
+    padding: 10px 16px;
+    border-radius: 16px;
+    font-size: 0.95rem;
+}
+
+.memory-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    flex: 1;
+}
+
+.memory-tile {
+    min-height: 92px;
+    background: rgba(45, 34, 26, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 16px;
+    padding: 10px;
+    color: #f0ebe6;
+    font-family: inherit;
+    font-size: 0.85rem;
+    line-height: 1.35;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+    transition: transform 0.2s, background 0.2s, opacity 0.3s;
+}
+
+.memory-tile.selected {
+    background: rgba(255, 200, 150, 0.32);
+    border-color: #ffd2a6;
+    transform: scale(1.02);
+}
+
+.memory-tile.matched {
+    background: rgba(80, 175, 115, 0.28);
+    border-color: rgba(150, 235, 175, 0.5);
+    opacity: 0.55;
+    cursor: default;
+}
+
+/* Lägg till & ta bort kort */
+.add-card-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: rgba(18, 14, 11, 0.55);
+    padding: 16px;
+    border-radius: 18px;
+}
+
+.manage-cards-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 290px;
+    overflow-y: auto;
+    padding-right: 4px;
+}
+
+.manage-card-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 14px;
+    padding: 10px 14px;
+}
+
+.manage-card-content {
+    flex: 1;
+    font-size: 0.92rem;
+    line-height: 1.4;
+}
+
+.manage-card-content strong {
+    display: block;
+    color: #ffd8b8;
+    margin-bottom: 3px;
+}
+
+@media (max-width: 750px) {
+    .study-workspace {
+        flex-direction: column;
+    }
+    .right-progress-panel {
+        width: 100%;
+        flex-direction: row;
+    }
+    .vertical-progress-track {
+        min-height: 12px;
+        height: 12px;
+        flex-direction: row;
+        justify-content: flex-start;
+    }
+    .vertical-progress-fill {
+        height: 100% !important;
+    }
+    .quiz-options-grid,
+    .memory-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
