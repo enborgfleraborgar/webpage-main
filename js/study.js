@@ -79,7 +79,7 @@
             ]
         }
     ];
-        let decks = loadDecks();
+    let decks = loadDecks();
     let activeDeckId = decks[0]?.id || null;
     let currentCardIndex = 0;
     let activeMode = 'flashcards';
@@ -273,27 +273,43 @@
         const done = deck ? deck.cards.filter(c => isCardDoneInMode(c, modeKey)).length : 0;
         const pct = total === 0 ? 0 : Math.round((done / total) * 100);
 
-        progressModeLabel.textContent = MODE_LABELS[modeKey] || 'CARDS';
+        progressModeLabel?.textContent = MODE_LABELS[modeKey] || 'CARDS';
         progressPctText.textContent = `${pct}%`;
         verticalProgressFill.style.height = `${pct}%`;
         progressFractionText.textContent = `${done}/${total}`;
         deckCountBadgeEl.textContent = `${total} card${total === 1 ? '' : 's'}`;
     }
 
-    resetProgressBtn.addEventListener('click', () => {
+    function updateProgressBar() {
         const deck = getActiveDeck();
-        if (!deck || deck.cards.length === 0) return;
         const modeKey = activeMode === 'manage' ? 'flashcards' : activeMode;
-        const label = MODE_LABELS[modeKey] || modeKey;
+        const total = deck ? deck.cards.length : 0;
+        const done = deck ? deck.cards.filter(c => isCardDoneInMode(c, modeKey)).length : 0;
+        const pct = total === 0 ? 0 : Math.round((done / total) * 100);
 
-        if (confirm(`Reset progress for "${deck.title}" in ${label} mode?`)) {
-            deck.cards.forEach(c => setCardDoneInMode(c, modeKey, false));
-            currentCardIndex = 0;
-            saveDecks();
-            updateProgressBar();
-            switchMode(activeMode);
-        }
-    });
+        if (progressModeLabel) progressModeLabel.textContent = MODE_LABELS[modeKey] || 'CARDS';
+        progressPctText.textContent = `${pct}%`;
+        verticalProgressFill.style.height = `${pct}%`;
+        progressFractionText.textContent = `${done}/${total}`;
+        deckCountBadgeEl.textContent = `${total} card${total === 1 ? '' : 's'}`;
+    }
+
+    if (resetProgressBtn) {
+        resetProgressBtn.addEventListener('click', () => {
+            const deck = getActiveDeck();
+            if (!deck || deck.cards.length === 0) return;
+            const modeKey = activeMode === 'manage' ? 'flashcards' : activeMode;
+            const label = MODE_LABELS[modeKey] || modeKey;
+
+            if (confirm(`Reset progress for "${deck.title}" in ${label} mode?`)) {
+                deck.cards.forEach(c => setCardDoneInMode(c, modeKey, false));
+                currentCardIndex = 0;
+                saveDecks();
+                updateProgressBar();
+                switchMode(activeMode);
+            }
+        });
+    }
 
     function switchMode(mode) {
         activeMode = mode;
