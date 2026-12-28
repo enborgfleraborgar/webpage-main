@@ -35,10 +35,18 @@
 
         <!-- Huvuddel: Vänster sidopanel (Flikar/kortlekar) + Huvudyta -->
         <main class="subpage-grid">
-            <aside class="glass-panel sidebar-panel">
-                <h2>Decks</h2>
-                <div class="file-list" id="deckList"></div>
+            <!-- VERTIKAL PROGRESSBAR TILL HÖGER -->
+            <aside class="right-progress-panel" title="Progress for current study mode">
+                <span class="progress-mode-tag" id="progressModeLabel">CARDS</span>
+                <span class="progress-pct" id="progressPctText">0%</span>
+                <div class="vertical-progress-track">
+                    <div class="vertical-progress-fill" id="verticalProgressFill" style="height: 0%;"></div>
+                </div>
+                <span class="progress-fraction" id="progressFractionText">0/0</span>
+                <button type="button" class="reset-progress-btn" id="resetProgressBtn" title="Reset progress for this mode">↺</button>
             </aside>
+
+
 
             <section class="glass-panel study-panel">
                 <div class="study-top-bar">

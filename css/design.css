@@ -1219,3 +1219,72 @@ body {
         grid-template-columns: 1fr 1fr;
     }
 }
+/* =========================================
+   8. PERFEKT MOBILBAKGRUND (ALLA SIDOR)
+   ========================================= */
+body,
+.login-body,
+.dashboard-body,
+.subpage-body,
+.vision-body {
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+
+@media (max-width: 900px) {
+    body,
+    .vision-body {
+        background: none !important;
+        position: relative;
+    }
+
+    body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        background: url('../images/bg1.jpg') no-repeat center center;
+        background-size: cover;
+        pointer-events: none;
+    }
+
+    .vision-body::before {
+        background: #14050c url('../images/vision-bg.jpg') no-repeat center center;
+        background-size: cover;
+    }
+
+    .dashboard-body,
+    .subpage-body {
+        animation: none;
+    }
+}
+/* =========================================
+   9. PER-MODE PROGRESS & RESET BUTTON
+   ========================================= */
+.progress-mode-tag {
+    font-size: 0.68rem;
+    letter-spacing: 1px;
+    color: #bfa996;
+    text-transform: uppercase;
+}
+
+.reset-progress-btn {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 50%;
+    width: 28px;
+    height: 28px;
+    color: #e6dfd8;
+    font-size: 0.95rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s, transform 0.25s;
+}
+
+.reset-progress-btn:hover {
+    background: rgba(255, 255, 255, 0.22);
+    transform: rotate(-90deg);
+}
+
