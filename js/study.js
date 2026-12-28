@@ -79,7 +79,7 @@
             ]
         }
     ];
-    let decks = loadDecks();
+        let decks = loadDecks();
     let activeDeckId = decks[0]?.id || null;
     let currentCardIndex = 0;
     let activeMode = 'flashcards';
@@ -87,6 +87,14 @@
     let currentWriteCard = null;
     let currentQuizCard = null;
     let memoryTimerInterval = null;
+
+    const MODE_LABELS = {
+        flashcards: 'CARDS',
+        write: 'WRITE',
+        quiz: 'QUIZ',
+        memory: 'MATCH',
+        manage: 'CARDS'
+    };
 
     const deckListEl = document.getElementById('deckList');
     const activeDeckTitleEl = document.getElementById('activeDeckTitle');
@@ -96,9 +104,11 @@
     const modeTabs = document.querySelectorAll('.mode-tab');
     const studyViews = document.querySelectorAll('.study-view');
 
+    const progressModeLabel = document.getElementById('progressModeLabel');
     const progressPctText = document.getElementById('progressPctText');
     const verticalProgressFill = document.getElementById('verticalProgressFill');
     const progressFractionText = document.getElementById('progressFractionText');
+    const resetProgressBtn = document.getElementById('resetProgressBtn');
 
     const flashcardScene = document.getElementById('flashcardScene');
     const cardFrontText = document.getElementById('cardFrontText');
@@ -135,15 +145,42 @@
     const newCardBack = document.getElementById('newCardBack');
     const manageCardsList = document.getElementById('manageCardsList');
 
+    function ensureCardProgress(card) {
+        if (!card.progress || typeof card.progress !== 'object') {
+            card.progress = {
+                flashcards: Boolean(card.known),
+                write: false,
+                quiz: false,
+                memory: false
+            };
+        }
+        return card.progress;
+    }
+
+    function isCardDoneInMode(card, mode) {
+        const key = mode === 'manage' ? 'flashcards' : mode;
+        return Boolean(ensureCardProgress(card)[key]);
+    }
+
+    function setCardDoneInMode(card, mode, value) {
+        const key = mode === 'manage' ? 'flashcards' : mode;
+        ensureCardProgress(card)[key] = Boolean(value);
+    }
+
     function loadDecks() {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
             try {
                 const parsed = JSON.parse(raw);
-                if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+                if (Array.isArray(parsed) && parsed.length > 0) {
+                    parsed.forEach(d => d.cards.forEach(ensureCardProgress));
+                    return parsed;
+                }
             } catch (e) {}
         }
-        return JSON.parse(JSON.stringify(DEFAULT_DECKS));
+        const fresh = JSON.parse(JSON.stringify(DEFAULT_DECKS));
+        fresh.forEach(d => d.cards.forEach(ensureCardProgress));
+        return fresh;
     }
 
     function saveDecks() {
@@ -153,6 +190,7 @@
     function getActiveDeck() {
         return decks.find(d => d.id === activeDeckId) || decks[0];
     }
+
     function renderDeckSidebar() {
         deckListEl.innerHTML = '';
         decks.forEach(deck => {
@@ -212,6 +250,7 @@
     resetDecksBtn.addEventListener('click', () => {
         if (confirm('Restore all default DAT670/DIT592 decks? (Your custom decks will be replaced)')) {
             decks = JSON.parse(JSON.stringify(DEFAULT_DECKS));
+            decks.forEach(d => d.cards.forEach(ensureCardProgress));
             activeDeckId = decks[0].id;
             currentCardIndex = 0;
             saveDecks();
@@ -229,15 +268,32 @@
 
     function updateProgressBar() {
         const deck = getActiveDeck();
+        const modeKey = activeMode === 'manage' ? 'flashcards' : activeMode;
         const total = deck ? deck.cards.length : 0;
-        const known = deck ? deck.cards.filter(c => c.known).length : 0;
-        const pct = total === 0 ? 0 : Math.round((known / total) * 100);
+        const done = deck ? deck.cards.filter(c => isCardDoneInMode(c, modeKey)).length : 0;
+        const pct = total === 0 ? 0 : Math.round((done / total) * 100);
 
+        progressModeLabel.textContent = MODE_LABELS[modeKey] || 'CARDS';
         progressPctText.textContent = `${pct}%`;
         verticalProgressFill.style.height = `${pct}%`;
-        progressFractionText.textContent = `${known}/${total}`;
+        progressFractionText.textContent = `${done}/${total}`;
         deckCountBadgeEl.textContent = `${total} card${total === 1 ? '' : 's'}`;
     }
+
+    resetProgressBtn.addEventListener('click', () => {
+        const deck = getActiveDeck();
+        if (!deck || deck.cards.length === 0) return;
+        const modeKey = activeMode === 'manage' ? 'flashcards' : activeMode;
+        const label = MODE_LABELS[modeKey] || modeKey;
+
+        if (confirm(`Reset progress for "${deck.title}" in ${label} mode?`)) {
+            deck.cards.forEach(c => setCardDoneInMode(c, modeKey, false));
+            currentCardIndex = 0;
+            saveDecks();
+            updateProgressBar();
+            switchMode(activeMode);
+        }
+    });
 
     function switchMode(mode) {
         activeMode = mode;
@@ -245,6 +301,8 @@
         studyViews.forEach(view => view.classList.toggle('active', view.id === `view-${mode}`));
 
         if (mode !== 'memory' && memoryTimerInterval) clearInterval(memoryTimerInterval);
+        updateProgressBar();
+
         if (mode === 'flashcards') renderFlashcard();
         if (mode === 'write') loadNextWriteQuestion();
         if (mode === 'quiz') loadNextQuizQuestion();
@@ -253,6 +311,7 @@
     }
 
     modeTabs.forEach(tab => tab.addEventListener('click', () => switchMode(tab.dataset.mode)));
+
     function renderFlashcard() {
         const deck = getActiveDeck();
         flashcardScene.classList.remove('is-flipped');
@@ -290,7 +349,7 @@
     markKnownBtn.addEventListener('click', () => {
         const deck = getActiveDeck();
         if (!deck || !deck.cards[currentCardIndex]) return;
-        deck.cards[currentCardIndex].known = true;
+        setCardDoneInMode(deck.cards[currentCardIndex], 'flashcards', true);
         saveDecks();
         updateProgressBar();
         currentCardIndex++;
@@ -300,7 +359,7 @@
     markLearningBtn.addEventListener('click', () => {
         const deck = getActiveDeck();
         if (!deck || !deck.cards[currentCardIndex]) return;
-        deck.cards[currentCardIndex].known = false;
+        setCardDoneInMode(deck.cards[currentCardIndex], 'flashcards', false);
         saveDecks();
         updateProgressBar();
         currentCardIndex++;
@@ -314,6 +373,7 @@
         else if (e.code === 'ArrowRight') { currentCardIndex++; renderFlashcard(); }
         else if (e.code === 'ArrowLeft') { currentCardIndex--; renderFlashcard(); }
     });
+
     function loadNextWriteQuestion() {
         const deck = getActiveDeck();
         writeFeedback.classList.add('hidden');
@@ -324,7 +384,7 @@
             return;
         }
 
-        const pool = deck.cards.filter(c => !c.known);
+        const pool = deck.cards.filter(c => !isCardDoneInMode(c, 'write'));
         const source = pool.length > 0 ? pool : deck.cards;
         currentWriteCard = source[Math.floor(Math.random() * source.length)];
 
@@ -358,7 +418,7 @@
         if (isCorrect) {
             writeFeedbackStatus.textContent = 'Correct! Marked as known ✓';
             writeFeedbackStatus.className = 'feedback-status correct';
-            currentWriteCard.known = true;
+            setCardDoneInMode(currentWriteCard, 'write', true);
             saveDecks();
             updateProgressBar();
         } else {
@@ -369,7 +429,7 @@
 
     writeOverrideBtn.addEventListener('click', () => {
         if (!currentWriteCard) return;
-        currentWriteCard.known = true;
+        setCardDoneInMode(currentWriteCard, 'write', true);
         saveDecks();
         updateProgressBar();
         writeFeedbackStatus.textContent = 'Marked as known ✓';
@@ -389,7 +449,7 @@
             return;
         }
 
-        const pool = deck.cards.filter(c => !c.known);
+        const pool = deck.cards.filter(c => !isCardDoneInMode(c, 'quiz'));
         const source = pool.length > 0 ? pool : deck.cards;
         currentQuizCard = source[Math.floor(Math.random() * source.length)];
         quizPromptText.textContent = currentQuizCard.front;
@@ -409,7 +469,7 @@
                 if (opt.id === currentQuizCard.id) {
                     btn.classList.add('correct');
                     quizFeedbackMsg.textContent = 'Correct! ✓';
-                    currentQuizCard.known = true;
+                    setCardDoneInMode(currentQuizCard, 'quiz', true);
                     saveDecks();
                     updateProgressBar();
                 } else {
@@ -435,12 +495,16 @@
         }
 
         const pairCount = Math.min(6, deck.cards.length);
-        const chosen = [...deck.cards].sort(() => Math.random() - 0.5).slice(0, pairCount);
+        const unmatched = deck.cards.filter(c => !isCardDoneInMode(c, 'memory'));
+        const pool = unmatched.length >= pairCount
+            ? unmatched
+            : [...unmatched, ...deck.cards.filter(c => isCardDoneInMode(c, 'memory'))];
+        const chosen = pool.slice(0, pairCount).sort(() => Math.random() - 0.5);
 
         let tiles = [];
         chosen.forEach(card => {
-            tiles.push({ pairId: card.id, text: card.front });
-            tiles.push({ pairId: card.id, text: card.back.length > 95 ? card.back.slice(0, 92) + '...' : card.back });
+            tiles.push({ card, pairId: card.id, text: card.front });
+            tiles.push({ card, pairId: card.id, text: card.back.length > 95 ? card.back.slice(0, 92) + '...' : card.back });
         });
         tiles.sort(() => Math.random() - 0.5);
 
@@ -468,7 +532,7 @@
                 if (btn.classList.contains('matched') || btn.classList.contains('selected') || selected.length >= 2) return;
 
                 btn.classList.add('selected');
-                selected.push({ btn, pairId: tileData.pairId });
+                selected.push({ btn, pairId: tileData.pairId, card: tileData.card });
 
                 if (selected.length === 2) {
                     moves++;
@@ -480,6 +544,9 @@
                         second.btn.classList.remove('selected');
                         first.btn.classList.add('matched');
                         second.btn.classList.add('matched');
+                        setCardDoneInMode(first.card, 'memory', true);
+                        saveDecks();
+                        updateProgressBar();
                         selected = [];
                         matchedPairs++;
                         memoryPairsCount.textContent = `${matchedPairs}/${pairCount}`;
@@ -545,7 +612,13 @@
         const back = newCardBack.value.trim();
         if (!front || !back) return;
 
-        deck.cards.push({ id: 'card-' + Date.now(), front, back, known: false });
+        deck.cards.push({
+            id: 'card-' + Date.now(),
+            front,
+            back,
+            progress: { flashcards: false, write: false, quiz: false, memory: false }
+        });
+
         newCardFront.value = '';
         newCardBack.value = '';
         saveDecks();
@@ -563,3 +636,5 @@
 
     refreshAll();
 })();
+
+
