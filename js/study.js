@@ -79,7 +79,7 @@
             ]
         }
     ];
-    let decks = loadDecks();
+        let decks = loadDecks();
     let activeDeckId = decks[0]?.id || null;
     let currentCardIndex = 0;
     let activeMode = 'flashcards';
@@ -192,7 +192,7 @@
             delBtn.addEventListener('click', (e) => {
                 e.stopPropagation();
                 if (decks.length <= 1) return alert('You must keep at least one deck.');
-                if (confirm(`Delete deck "${deck.title}"?`)) {
+                if (confirm('Delete deck "' + deck.title + '"?')) {
                     decks = decks.filter(d => d.id !== deck.id);
                     if (activeDeckId === deck.id) { activeDeckId = decks[0].id; currentCardIndex = 0; }
                     saveDecks();
@@ -244,10 +244,10 @@
         const pct = total === 0 ? 0 : Math.round((done / total) * 100);
 
         if (progressModeLabel) progressModeLabel.textContent = MODE_LABELS[modeKey] || 'CARDS';
-        progressPctText.textContent = `${pct}%`;
-        verticalProgressFill.style.height = `${pct}%`;
-        progressFractionText.textContent = `${done}/${total}`;
-        deckCountBadgeEl.textContent = `${total} card${total === 1 ? '' : 's'}`;
+        progressPctText.textContent = pct + '%';
+        verticalProgressFill.style.height = pct + '%';
+        progressFractionText.textContent = done + '/' + total;
+        deckCountBadgeEl.textContent = total + ' card' + (total === 1 ? '' : 's');
     }
 
     if (resetProgressBtn) {
@@ -256,7 +256,7 @@
             if (!deck || deck.cards.length === 0) return;
             const modeKey = activeMode === 'manage' ? 'flashcards' : activeMode;
             const label = MODE_LABELS[modeKey] || modeKey;
-            if (confirm(`Reset progress for "${deck.title}" in ${label} mode?`)) {
+            if (confirm('Reset progress for "' + deck.title + '" in ' + label + ' mode?')) {
                 deck.cards.forEach(c => setCardDoneInMode(c, modeKey, false));
                 currentCardIndex = 0;
                 saveDecks();
@@ -269,7 +269,7 @@
     function switchMode(mode) {
         activeMode = mode;
         modeTabs.forEach(tab => tab.classList.toggle('active', tab.dataset.mode === mode));
-        studyViews.forEach(view => view.classList.toggle('active', view.id === `view-${mode}`));
+        studyViews.forEach(view => view.classList.toggle('active', view.id === 'view-' + mode));
         if (mode !== 'memory' && memoryTimerInterval) clearInterval(memoryTimerInterval);
         updateProgressBar();
         if (mode === 'flashcards') renderFlashcard();
@@ -448,11 +448,14 @@
         });
         tiles.sort(() => Math.random() - 0.5);
 
-        let selected = [], matchedPairs = 0, moves = 0, seconds = 0;
-        memoryPairsCount.textContent = `0/${pairCount}`;
+        let selected = [];
+        let matchedPairs = 0;
+        let moves = 0;
+        let seconds = 0;
+        memoryPairsCount.textContent = '0/' + pairCount;
         memoryMovesCount.textContent = '0';
         memoryTimer.textContent = '0s';
-        memoryTimerInterval = setInterval(() => { seconds++; memoryTimer.textContent = `${seconds}s`; }, 1000);
+        memoryTimerInterval = setInterval(() => { seconds++; memoryTimer.textContent = seconds + 's'; }, 1000);
 
         tiles.forEach(tileData => {
             const btn = document.createElement('button');
@@ -475,7 +478,7 @@
                         updateProgressBar();
                         selected = [];
                         matchedPairs++;
-                        memoryPairsCount.textContent = `${matchedPairs}/${pairCount}`;
+                        memoryPairsCount.textContent = matchedPairs + '/' + pairCount;
                         if (matchedPairs === pairCount) clearInterval(memoryTimerInterval);
                     } else {
                         setTimeout(() => { first.btn.classList.remove('selected'); second.btn.classList.remove('selected'); selected = []; }, 700);
@@ -498,7 +501,7 @@
             const content = document.createElement('div');
             content.className = 'manage-card-content';
             const strong = document.createElement('strong');
-            strong.textContent = `${idx + 1}. ${card.front}`;
+            strong.textContent = (idx + 1) + '. ' + card.front;
             const desc = document.createElement('span');
             desc.textContent = card.back;
             content.appendChild(strong);
